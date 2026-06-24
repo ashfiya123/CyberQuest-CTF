@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenge 8 - JavaScript Hunter</title>
+
+<script>
+var secret_flag =
+"FLAG{javascript_hunter}";
+</script>
+
+<style>
+
+body{
+    background:#141e30;
+    color:white;
+    font-family:Arial;
+}
+
+.card{
+    width:700px;
+    margin:60px auto;
+    background:#243b55;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+input{
+    width:80%;
+    padding:12px;
+}
+
+button{
+    padding:12px 25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>⚡ Challenge 8</h1>
+
+<h3>JavaScript Hunter</h3>
+
+<p>
+Inspect JavaScript code.
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="flag"
+placeholder="Enter Flag">
+
+<br><br>
+
+<button>
+Submit
+</button>
+
+</form>
+
+<br>
+
+{{ message }}
+
+</div>
+
+</body>
+</html>

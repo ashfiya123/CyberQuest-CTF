@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenge 9 - Comment Explorer</title>
+
+    <style>
+
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#11998e,#38ef7d);
+            min-height:100vh;
+            margin:0;
+        }
+
+        .nav{
+            background:#222;
+            padding:15px;
+            text-align:center;
+        }
+
+        .nav a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-weight:bold;
+        }
+
+        .card{
+            width:700px;
+            margin:60px auto;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        }
+
+        input{
+            width:80%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:10px;
+            background:#11998e;
+            color:white;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- FLAG{comment_explorer} -->
+
+<div class="nav">
+    <a href="/dashboard/">🏠 Dashboard</a>
+    <a href="/stats/">📊 Stats</a>
+    <a href="/leaderboard/">🏆 Leaderboard</a>
+    <a href="/logout/">🚪 Logout</a>
+</div>
+
+<div class="card">
+
+    <h1>💬 Challenge 9</h1>
+
+    <h3>Comment Explorer</h3>
+
+    <p>
+        Hidden information may exist inside the page source.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="flag"
+            placeholder="Enter Flag">
+
+        <br><br>
+
+        <button type="submit">
+            Submit Flag
+        </button>
+
+    </form>
+
+    <br>
+
+    {{ message }}
+
+</div>
+
+</body>
+</html>

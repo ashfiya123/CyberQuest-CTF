@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenge 7 - URL Manipulation</title>
+
+    <style>
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#ff9966,#ff5e62);
+            min-height:100vh;
+            margin:0;
+        }
+
+        .nav{
+            background:#222;
+            padding:15px;
+            text-align:center;
+        }
+
+        .nav a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+        }
+
+        .card{
+            width:700px;
+            margin:60px auto;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+        }
+
+        input{
+            width:80%;
+            padding:12px;
+            border-radius:10px;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            background:#ff5e62;
+            color:white;
+            border-radius:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/dashboard/">🏠 Dashboard</a>
+    <a href="/leaderboard/">🏆 Leaderboard</a>
+</div>
+
+<div class="card">
+
+    <h1>🛣 Challenge 7</h1>
+
+    <h3>URL Manipulation</h3>
+
+    <p>
+        Hidden pages may exist.
+    </p>
+
+    <p>
+        Hint: Developers forget things.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="flag" placeholder="Enter Flag">
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+
+    {{ message }}
+
+</div>
+
+</body>
+</html>

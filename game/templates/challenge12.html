@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenge 12 - Backup Discovery</title>
+
+    <style>
+
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#43cea2,#185a9d);
+            min-height:100vh;
+            margin:0;
+        }
+
+        .card{
+            width:700px;
+            margin:60px auto;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        }
+
+        input{
+            width:80%;
+            padding:12px;
+            border-radius:10px;
+        }
+
+        button{
+            padding:12px 25px;
+            background:#185a9d;
+            color:white;
+            border:none;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🗄 Challenge 12</h1>
+
+<h3>Backup Discovery</h3>
+
+<p>
+Developers often leave backup pages.
+</p>
+
+<p>
+Find the hidden backup login page.
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text"
+       name="flag"
+       placeholder="Enter Flag">
+
+<br><br>
+
+<button type="submit">
+Submit Flag
+</button>
+
+</form>
+
+<br>
+
+{{ message }}
+
+</div>
+
+</body>
+</html>

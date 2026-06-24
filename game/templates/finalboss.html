@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Final Boss - Cyber Fortress</title>
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        font-family:'Trebuchet MS',sans-serif;
+        background:linear-gradient(135deg,#1a1a1a,#4b0082);
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+    }
+
+    .nav{
+        position:fixed;
+        top:20px;
+        left:20px;
+        z-index:1000;
+    }
+
+    .nav a{
+        color:white;
+        text-decoration:none;
+        margin-right:15px;
+        font-weight:bold;
+        font-size:18px;
+    }
+
+    .nav a:hover{
+        color:gold;
+    }
+
+    .container{
+        width:800px;
+        max-width:90%;
+        background:rgba(255,255,255,0.1);
+        backdrop-filter:blur(10px);
+        padding:40px;
+        border-radius:25px;
+        text-align:center;
+        box-shadow:0 0 30px gold;
+    }
+
+    h1{
+        color:gold;
+        font-size:48px;
+        margin-bottom:20px;
+    }
+
+    .boss{
+        font-size:100px;
+        margin:20px 0;
+    }
+
+    .story{
+        background:rgba(255,255,255,0.1);
+        padding:20px;
+        border-radius:15px;
+        margin-bottom:20px;
+        font-size:22px;
+    }
+
+    .hint{
+        background:rgba(255,215,0,0.2);
+        padding:20px;
+        border-radius:15px;
+        margin-bottom:25px;
+        font-size:22px;
+    }
+
+    input{
+        width:80%;
+        padding:15px;
+        border:none;
+        border-radius:10px;
+        font-size:18px;
+        outline:none;
+    }
+
+    button{
+        margin-top:20px;
+        padding:15px 30px;
+        border:none;
+        border-radius:10px;
+        background:gold;
+        color:black;
+        font-size:20px;
+        cursor:pointer;
+        font-weight:bold;
+    }
+
+    button:hover{
+        transform:scale(1.05);
+    }
+
+    .message{
+        margin-top:20px;
+        font-size:24px;
+        font-weight:bold;
+        color:#00ff99;
+    }
+
+    .certificate{
+        display:inline-block;
+        margin-top:30px;
+        padding:15px 25px;
+        background:gold;
+        color:black;
+        text-decoration:none;
+        border-radius:10px;
+        font-size:22px;
+        font-weight:bold;
+    }
+
+    .certificate:hover{
+        transform:scale(1.05);
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/dashboard/">🏠 Dashboard</a>
+    <a href="/stats/">📊 Stats</a>
+    <a href="/leaderboard/">🏆 Leaderboard</a>
+    <a href="/logout/">🚪 Logout</a>
+</div>
+
+<div class="container">
+
+
+<h1>👑 FINAL BOSS</h1>
+
+<div class="boss">
+    🤖
+</div>
+
+<div class="story">
+    You have completed all missions.<br>
+    Now combine everything you've learned and defeat the Cyber Fortress.
+</div>
+<div class="hint">
+    💡 Hint: Combine everything you learned from previous missions.
+    <br>
+       The master flag is hidden somewhere in the CyberQuest system.
+</div>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="flag"
+        placeholder="Enter Master Flag"
+        required>
+
+    <br>
+
+    <button type="submit">
+        Defeat Boss
+    </button>
+
+</form>
+
+<div class="message">
+    {{ message }}
+</div>
+
+{% if player.finalboss_done %}
+<a href="/certificate/" class="certificate">
+    🏆 Claim Certificate
+</a>
+{% endif %}
+
+
+</div>
+
+</body>
+</html>

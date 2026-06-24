@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CyberQuest Certificate</title>
+
+<style>
+
+body{
+    background:#f4f4f4;
+    font-family:Georgia,serif;
+}
+
+.certificate{
+    width:900px;
+    margin:50px auto;
+    background:white;
+    border:12px solid gold;
+    padding:50px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.2);
+}
+
+h1{
+    color:#d4af37;
+    font-size:50px;
+}
+
+.name{
+    font-size:40px;
+    margin:20px;
+}
+
+.badge{
+    font-size:28px;
+    color:#2575fc;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 20px;
+    background:#2575fc;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="certificate">
+
+    <h1>🏆 CERTIFICATE OF COMPLETION</h1>
+
+    <p>This certifies that</p>
+
+    <div class="name">
+        {{ request.user.username }}
+    </div>
+
+    <p>has successfully completed</p>
+
+    <h2>CYBERQUEST</h2>
+
+    <p>Cyber Security Training Platform</p>
+
+    <br>
+
+    <div class="badge">
+        {{ player.badge }}
+    </div>
+
+    <br>
+
+    <h3>Level {{ player.level }}</h3>
+
+    <h3>Score {{ player.score }}</h3>
+
+    <br>
+
+    <p>
+        Awarded for completing all challenges
+        and defeating the Final Boss.
+    </p>
+
+    <a href="/dashboard/" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

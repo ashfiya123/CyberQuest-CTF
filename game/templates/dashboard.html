@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>CyberQuest Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    min-height:100vh;
+}
+
+.header{
+    text-align:center;
+    padding:30px;
+}
+
+.header h1{
+    font-size:50px;
+}
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+}
+
+.profile{
+    background:white;
+    color:black;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.profile h1{
+    font-size:60px;
+}
+
+.progress-bar{
+    width:100%;
+    height:25px;
+}
+
+.missions{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card a{
+    text-decoration:none;
+    color:black;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.locked{
+    background:#666;
+    color:white;
+}
+
+.locked a{
+    pointer-events:none;
+    color:white;
+}
+
+.complete{
+    color:green;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.finalboss{
+    margin-top:30px;
+    text-align:center;
+    background:gold;
+    color:black;
+    padding:25px;
+    border-radius:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.finalboss a{
+    color:black;
+    text-decoration:none;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:30px;
+    margin-bottom:50px;
+}
+
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:12px 20px;
+    border-radius:10px;
+    background:white;
+    color:#2575fc;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#eaeaea;
+}
+
+@media(max-width:768px){
+
+.missions{
+    grid-template-columns:1fr;
+}
+
+.header h1{
+    font-size:35px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="header">
+
+<h1>🎮 CYBERQUEST</h1>
+
+<p>Cyber Security Training Platform</p>
+
+</div>
+
+<div class="container">
+
+<div class="profile">
+
+<h1>{{ player.avatar }}</h1>
+
+<h2>{{ request.user.username }}</h2>
+
+<br>
+
+<h3>⭐ Level {{ player.level }}</h3>
+
+<h3>🏆 {{ player.score }} XP</h3>
+
+<h3>🏅 {{ player.badge }}</h3>
+
+<br>
+
+<progress
+class="progress-bar"
+value="{{ player.score }}"
+max="5000"> </progress>
+
+</div>
+
+<div class="missions">
+
+<div class="card">
+<a href="/challenge1/">🕵️ Mission 1</a>
+</div>
+
+<div class="card">
+<a href="/challenge2/">💻 Mission 2</a>
+</div>
+
+<div class="card">
+<a href="/challenge3/">📁 Mission 3</a>
+</div>
+
+<div class="card">
+<a href="/challenge4/">🍪 Mission 4</a>
+</div>
+
+<div class="card">
+<a href="/challenge5/">📡 Mission 5</a>
+</div>
+
+{% if player.score >= 1500 %}
+
+<div class="card">
+<a href="/challenge6/">🔓 Mission 6</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 6
+</div>
+{% endif %}
+
+{% if player.score >= 1800 %}
+
+<div class="card">
+<a href="/challenge7/">🔓 Mission 7</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 7
+</div>
+{% endif %}
+
+{% if player.score >= 2200 %}
+
+<div class="card">
+<a href="/challenge8/">🔓 Mission 8</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 8
+</div>
+{% endif %}
+
+{% if player.score >= 2600 %}
+
+<div class="card">
+<a href="/challenge9/">🔓 Mission 9</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 9
+</div>
+{% endif %}
+
+{% if player.score >= 3000 %}
+
+<div class="card">
+<a href="/challenge10/">🔓 Mission 10</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 10
+</div>
+{% endif %}
+
+{% if player.score >= 3400 %}
+
+<div class="card">
+<a href="/challenge11/">🔓 Mission 11</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 11
+</div>
+{% endif %}
+
+{% if player.score >= 3800 %}
+
+<div class="card">
+<a href="/challenge12/">🔓 Mission 12</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 12
+</div>
+{% endif %}
+
+{% if player.score >= 4200 %}
+
+<div class="card">
+<a href="/challenge13/">🔓 Mission 13</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 13
+</div>
+{% endif %}
+
+{% if player.score >= 4600 %}
+
+<div class="card">
+<a href="/challenge14/">🔓 Mission 14</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 14
+</div>
+{% endif %}
+
+{% if player.score >= 5000 %}
+
+<div class="card">
+<a href="/challenge15/">🔓 Mission 15</a>
+</div>
+{% else %}
+<div class="card locked">
+🔒 Mission 15
+</div>
+{% endif %}
+
+</div>
+
+{% if player.score >= 5500 %}
+
+<div class="finalboss">
+<a href="/finalboss/">👑 FINAL BOSS</a>
+</div>
+{% else %}
+<div class="finalboss" style="background:#666;color:white;">
+🔒 FINAL BOSS LOCKED
+</div>
+{% endif %}
+
+<div class="buttons">
+
+<a href="/leaderboard/" class="btn">
+🏆 Leaderboard
+</a>
+
+<a href="/stats/" class="btn">
+📊 Stats
+</a>
+
+<a href="/certificate/" class="btn">
+🏅 Certificate
+</a>
+
+<a href="/logout/" class="btn">
+🚪 Logout
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

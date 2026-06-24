@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mission 3 - Hidden File</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#f6d365,#fda085);
+            min-height:100vh;
+        }
+
+        .nav{
+            background:#1e3c72;
+            padding:15px;
+            text-align:center;
+        }
+
+        .nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        .nav a:hover{
+            color:#ffd700;
+        }
+
+        .wrapper{
+            min-height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:750px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#ff8c00;
+            margin-bottom:20px;
+        }
+
+        .story{
+            background:#fff8e7;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .hint{
+            background:#fff3cd;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .files{
+            background:#f5f5f5;
+            border-radius:10px;
+            padding:20px;
+            margin-bottom:20px;
+        }
+
+        .file{
+            background:white;
+            padding:12px;
+            margin:10px 0;
+            border-radius:10px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .file:hover{
+            transform:scale(1.02);
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            margin-top:15px;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#ff8c00;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#e67600;
+        }
+
+        .message{
+            text-align:center;
+            margin-top:20px;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="nav">
+
+    <a href="/dashboard/">🏠 Dashboard</a>
+
+    <a href="/stats/">📊 Stats</a>
+
+    <a href="/leaderboard/">🏆 Leaderboard</a>
+
+    <a href="/logout/">🚪 Logout</a>
+
+</div>
+
+<div class="wrapper">
+
+<div class="container">
+
+    <h1>📁 Mission 3 - Hidden File</h1>
+
+    <div class="story">
+
+        A secret file has been left on the server.
+
+        Your mission is to discover the hidden file
+        and recover the flag.
+
+    </div>
+
+    <div class="hint">
+
+        💡 Hint:
+        Try visiting <b>/secret/</b>
+
+    </div>
+
+    <div class="files">
+
+        <div class="file">
+            📄 index.html
+        </div>
+
+        <div class="file">
+            📄 about.html
+        </div>
+
+        <div class="file">
+            📄 contact.html
+        </div>
+
+        <div class="file">
+            ❓ Unknown Hidden File
+        </div>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="flag"
+            placeholder="Enter the flag">
+
+        <button type="submit">
+            Submit Flag
+        </button>
+
+    </form>
+
+    <div class="message">
+
+        {{ message }}
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

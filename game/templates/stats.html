@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Player Statistics</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:linear-gradient(135deg,#6a11cb,#2575fc);
+            color:white;
+            text-align:center;
+            padding:40px;
+        }
+
+        .card{
+            max-width:700px;
+            margin:auto;
+            background:white;
+            color:#333;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        }
+
+        h1{
+            margin-bottom:20px;
+        }
+
+        .row{
+            margin:15px 0;
+            font-size:22px;
+        }
+
+        .done{
+            color:green;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#2575fc;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h1>📊 Player Statistics</h1>
+
+    <div class="row">
+        {{ player.avatar }}
+    </div>
+
+    <div class="row">
+        👤 {{ request.user.username }}
+    </div>
+
+    <div class="row">
+        ⭐ Level {{ player.level }}
+    </div>
+
+    <div class="row">
+        🏆 Score {{ player.score }}
+    </div>
+
+    <div class="row">
+        🏅 {{ player.badge }}
+    </div>
+
+    <hr>
+
+    <h2>Completed Challenges</h2>
+
+    {% if player.challenge1_done %}
+        <p class="done">✅ Challenge 1</p>
+    {% endif %}
+
+    {% if player.challenge2_done %}
+        <p class="done">✅ Challenge 2</p>
+    {% endif %}
+
+    {% if player.challenge3_done %}
+        <p class="done">✅ Challenge 3</p>
+    {% endif %}
+
+    {% if player.challenge4_done %}
+        <p class="done">✅ Challenge 4</p>
+    {% endif %}
+
+    {% if player.challenge5_done %}
+        <p class="done">✅ Challenge 5</p>
+    {% endif %}
+
+    {% if player.finalboss_done %}
+        <p class="done">👑 Final Boss Defeated</p>
+    {% endif %}
+
+    <a href="/dashboard/" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

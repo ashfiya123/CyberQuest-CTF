@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Challenge 13 - API Explorer</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    margin:0;
+}
+
+.card{
+    width:700px;
+    margin:60px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+input{
+    width:80%;
+    padding:12px;
+}
+
+button{
+    padding:12px 25px;
+    background:#764ba2;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🔌 Challenge 13</h1>
+
+<h3>API Explorer</h3>
+
+<p>
+Modern applications use APIs.
+</p>
+
+<p>
+Find the hidden API endpoint.
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="flag"
+placeholder="Enter Flag">
+
+<br><br>
+
+<button>
+Submit
+</button>
+
+</form>
+
+<br>
+
+{{ message }}
+
+</div>
+
+</body>
+</html>

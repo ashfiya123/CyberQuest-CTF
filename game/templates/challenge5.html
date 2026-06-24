@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mission 5 - Header Hunt</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#00c6ff,#0072ff);
+            min-height:100vh;
+        }
+
+        .nav{
+            background:#1e3c72;
+            padding:15px;
+            text-align:center;
+        }
+
+        .nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        .nav a:hover{
+            color:#ffd700;
+        }
+
+        .wrapper{
+            min-height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:750px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#0072ff;
+            margin-bottom:20px;
+        }
+
+        .story{
+            background:#e8f4ff;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .hint{
+            background:#d1ecff;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .network{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:15px;
+            margin-bottom:20px;
+        }
+
+        .node{
+            background:#f5faff;
+            padding:20px;
+            text-align:center;
+            border-radius:15px;
+            font-size:30px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .node:hover{
+            transform:scale(1.05);
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            margin-top:15px;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#0072ff;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#005fd6;
+        }
+
+        .message{
+            text-align:center;
+            margin-top:20px;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+
+    <a href="/dashboard/">🏠 Dashboard</a>
+
+    <a href="/stats/">📊 Stats</a>
+
+    <a href="/leaderboard/">🏆 Leaderboard</a>
+
+    <a href="/logout/">🚪 Logout</a>
+
+</div>
+
+<div class="wrapper">
+
+<div class="container">
+
+    <h1>📡 Mission 5 - Header Hunt</h1>
+
+    <div class="story">
+
+        A secret flag has been hidden inside an HTTP Response Header.
+
+        Your mission is to inspect the network traffic
+        and discover the hidden flag.
+
+    </div>
+
+    <div class="hint">
+
+        💡 Hint:
+        Developers sometimes send extra information
+        in response headers.
+
+    </div>
+
+    <div class="network">
+
+        <div class="node">🌐</div>
+
+        <div class="node">📡</div>
+
+        <div class="node">🖥️</div>
+
+        <div class="node">🔗</div>
+
+        <div class="node">🛡️</div>
+
+        <div class="node">📦</div>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="flag"
+            placeholder="Enter the flag">
+
+        <button type="submit">
+            Submit Flag
+        </button>
+
+    </form>
+
+    <div class="message">
+
+        {{ message }}
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

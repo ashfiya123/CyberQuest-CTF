@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberQuest Leaderboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#6a11cb,#2575fc);
+            min-height:100vh;
+            color:white;
+        }
+
+        .header{
+            text-align:center;
+            padding:30px;
+        }
+
+        .header h1{
+            font-size:50px;
+        }
+
+        .container{
+            width:90%;
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .leaderboard{
+            background:white;
+            color:#333;
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#2575fc;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f5f5f5;
+        }
+
+        .gold{
+            background:#ffd700;
+            color:black;
+            font-weight:bold;
+        }
+
+        .silver{
+            background:#c0c0c0;
+            color:black;
+            font-weight:bold;
+        }
+
+        .bronze{
+            background:#cd7f32;
+            color:white;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:25px;
+            padding:12px 20px;
+            background:white;
+            color:#2575fc;
+            text-decoration:none;
+            border-radius:12px;
+            font-weight:bold;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="header">
+    <h1>🏆 LEADERBOARD</h1>
+    <p>Top CyberQuest Players</p>
+</div>
+
+<div class="container">
+
+    <div class="leaderboard">
+
+        <table>
+
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Level</th>
+                <th>XP</th>
+                <th>Badge</th>
+            </tr>
+
+            {% for player in players %}
+
+            <tr
+            {% if forloop.counter == 1 %}
+                class="gold"
+            {% elif forloop.counter == 2 %}
+                class="silver"
+            {% elif forloop.counter == 3 %}
+                class="bronze"
+            {% endif %}
+            >
+
+                <td>#{{ forloop.counter }}</td>
+                <td>{{ player.user.username }}</td>
+                <td>{{ player.level }}</td>
+                <td>{{ player.score }}</td>
+                <td>{{ player.badge }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <div class="center">
+
+        <a href="/dashboard/" class="btn">
+            🏠 Back To Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

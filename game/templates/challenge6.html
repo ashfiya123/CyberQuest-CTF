@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Challenge 6 - Base64 Decoder</title>
+
+    <style>
+        body{
+            font-family:'Trebuchet MS',sans-serif;
+            background:linear-gradient(135deg,#6a11cb,#2575fc);
+            min-height:100vh;
+            margin:0;
+        }
+
+        .nav{
+            background:#222;
+            padding:15px;
+            text-align:center;
+        }
+
+        .nav a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-weight:bold;
+        }
+
+        .card{
+            width:700px;
+            margin:60px auto;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        }
+
+        pre{
+            background:#eee;
+            padding:15px;
+            border-radius:10px;
+            font-size:18px;
+        }
+
+        input{
+            width:80%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            padding:12px 25px;
+            background:#2575fc;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        .message{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/dashboard/">🏠 Dashboard</a>
+    <a href="/stats/">📊 Stats</a>
+    <a href="/leaderboard/">🏆 Leaderboard</a>
+    <a href="/logout/">🚪 Logout</a>
+</div>
+
+<div class="card">
+
+    <h1>🔐 Challenge 6</h1>
+
+    <h3>Base64 Decoder</h3>
+
+    <p>Decode the hidden message below:</p>
+
+    <pre>
+RkxBR3tiYXNlNjRfbWFzdGVyfQ==
+    </pre>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="flag"
+            placeholder="Enter Flag">
+
+        <br><br>
+
+        <button type="submit">
+            Submit Flag
+        </button>
+    </form>
+
+    <div class="message">
+        {{ message }}
+    </div>
+
+</div>
+
+</body>
+</html>

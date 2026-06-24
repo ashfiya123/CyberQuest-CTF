@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Challenge 15 - Elite Hacker</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:linear-gradient(135deg,#000428,#004e92);
+    min-height:100vh;
+    margin:0;
+    color:white;
+}
+
+.card{
+    width:700px;
+    margin:60px auto;
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+input{
+    width:80%;
+    padding:12px;
+}
+
+button{
+    padding:12px 25px;
+    background:#004e92;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🔥 Challenge 15</h1>
+
+<h3>Elite Hacker Challenge</h3>
+
+<p>
+You have learned all basic skills.
+</p>
+
+<p>
+Use everything you learned.
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="flag"
+placeholder="Enter Flag">
+
+<br><br>
+
+<button>
+Submit
+</button>
+
+</form>
+
+<br>
+
+{{ message }}
+
+</div>
+
+</body>
+</html>
